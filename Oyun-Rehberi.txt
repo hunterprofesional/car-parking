@@ -1,0 +1,81 @@
+GÜN BATIMI OTOBANI   /   APEX
+=============================
+
+TEK KİŞİLİK OYUN
+
+ZIP dosyasını bir klasöre çıkar. Gunbatimi-Otobani-Apex.html dosyasını
+güncel bir tarayıcıyla aç. Donanım hızlandırmasını etkin tut. Serbest
+Sürüş ve Botlarla seçenekleri internet olmadan da çalışır.
+
+Garajda araç seç, motoru dinle ve Modifiye menüsünde kendi ayarlarını
+yap. Her araç için seçimlerin bu tarayıcıda saklanır. Başka cihazlarda
+ve farklı oyun adreslerinde bu kayıtlar ayrı tutulur. Önizlemeyi fareyle
+veya parmağınla döndürebilirsin. Ana menüdeki kamera simgesi, görüntüyü
+PNG olarak kaydetmek için fotoğraf modunu açar.
+
+ÇEVRİMİÇİ YARIŞ
+
+1. Her sürücü kendi aracını ve rengini seçer.
+2. Yarış > Çevrimiçi bölümüne gir ve bir takma ad yaz.
+3. Bir kişi yarış ayarlarını belirler ve Oda oluştur düğmesine basar.
+4. Diğerleri aynı oyun sürümünde altı karakterli kodu yazar ve Katıl
+   düğmesine basar.
+5. Oda sahibi isterse boş yerleri botlarla doldurur. Başlat ve odayı
+   kilitle düğmesine bastığında geri sayım başlar. Bu andan itibaren
+   biri ayrılsa bile o yarışa yeni sürücü giremez.
+
+Bir yarışta toplam 2–5 araç bulunur. Oda sahibi oyunu açık ve etkin
+tutmalı. Ev sahibi ayrılırsa oda kapanır. İlk sürücü finişi geçtikten
+sonra diğerlerinin 35 saniyesi kalır. İnternet yarışında duraklatma
+yoktur. Takma adın, seçtiğin plaka ve araç ayarların odayla paylaşılır.
+
+İKİ BAĞLANTI SEÇENEĞİ
+
+• HTML dosyasını doğrudan açanlar için oda eşleştirmesini PeerJS
+  yapar. Sürücüler WebRTC üzerinden oda sahibine bağlanır. Bu yöntem
+  internet gerektirir. Bazı ağlarda doğrudan bağlantı kurulamayabilir.
+
+• Bu paketin sunucu modunda her sürücü aynı sunucunun tarayıcı adresini
+  açar. Oyun verileri WebSocket üzerinden bu sunucudan geçer. İki
+  bağlantı seçeneği farklı oda sistemleri kullanır.
+
+AYNI AĞDA SUNUCUYU AÇMA
+
+1. Sunucuyu çalıştıracak bilgisayara Node.js LTS kur. Diğer oyuncuların
+   yalnızca tarayıcıya ihtiyacı var. Paket ws bağımlılığını içerir.
+2. Windows'ta BASLAT.cmd dosyasını çalıştır. macOS veya Linux'ta paketi
+   çıkardığın klasörde terminal aç ve node server.cjs komutunu çalıştır.
+3. Bu bilgisayarda http://localhost:8080 adresine git.
+4. Aynı Wi-Fi ağındaki arkadaşların http://BILGISAYAR-IP-ADRESI:8080
+   biçimindeki adresi açmalı. Örneğin bilgisayarın yerel IPv4 adresi
+   192.168.1.35 ise http://192.168.1.35:8080 kullanılır. Windows'ta
+   ipconfig ile etkin bağdaştırıcının IPv4 adresini görebilirsin.
+5. Oyunu yukarıdaki Çevrimiçi Yarış adımlarıyla başlat. Sunucu
+   penceresini açık tut. İşin bitince Ctrl+C ile kapatabilirsin.
+
+FARKLI AĞLARDAN SUNUCULU OYUN
+
+Sunucuyu WebSocket destekleyen bir Node.js barındırma hizmetinde,
+tek işlem olarak çalıştır. Başlatma komutu node server.cjs şeklindedir.
+PORT değeri hizmet tarafından atanabilir. Paket içeriğini aynı dizinde
+tut. Bağımlılıkları yeniden kurmak gerekirse npm install kullan.
+Herkes aynı HTTPS adresini açmalı. Alan adı üzerinden çalışan ters
+vekilin /race yolunda WebSocket bağlantısını desteklemesi ve Host
+başlığını koruması gerekir. Oda bilgileri bellekte tutulur ve sunucu
+yeniden başladığında silinir. Bu paket bir barındırma hizmeti içermez.
+
+KONTROLLER
+
+W veya yukarı ok       Gaz
+S veya aşağı ok        Fren
+A ve D veya oklar      Direksiyon
+Shift veya boşluk      Turbo
+C                      Kamera değiştir
+F                      Farları aç veya kapat
+Esc                    Duraklat veya ayrılma ekranını aç
+
+Pist 1,6 km uzunluğundadır. Gerçekçi sürüşte virajdan önce yavaşla.
+Islak havada yağmur lastiğini dene. Akıcılık için Ayarlar içindeki
+Grafik seçeneğini Akıcı yapabilirsin. Motor sesleri oyun sırasında
+araç tipine göre sentezlenir. Araç ve pist görselleri üç boyutlu
+sahneden çizilir.
