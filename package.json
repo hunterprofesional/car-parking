@@ -1,1 +1,0 @@
-{"name":"gunbatimi-otobani-apex","version":"1.0.0","private":true,"scripts":{"start":"node server.cjs"},"engines":{"node":">=18"},"dependencies":{"ws":"8.23.4"}}
